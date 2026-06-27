@@ -1,0 +1,160 @@
+/* ===========================
+   Calculator Component Styles
+   =========================== */
+
+/* --- Grid Layout --- */
+.calc-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin-bottom: 24px;
+}
+
+/* --- Inputs Panel --- */
+.calc-inputs { padding: 28px; }
+.input-group { margin-bottom: 28px; }
+.input-group label {
+  display: block;
+  font-size: 0.85rem; font-weight: 600;
+  color: var(--text2); margin-bottom: 8px;
+  text-transform: uppercase; letter-spacing: 0.5px;
+}
+.input-wrap {
+  position: relative;
+  display: flex; align-items: center;
+  background: var(--bg);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  transition: border-color var(--transition);
+}
+.input-wrap:focus-within { border-color: var(--accent); }
+.input-wrap input {
+  flex: 1; padding: 12px 16px;
+  font-size: 1.05rem; font-weight: 600;
+  color: var(--text); background: none; border: none; outline: none;
+}
+.input-suffix {
+  padding: 0 14px;
+  color: var(--text2); font-size: 0.9rem; font-weight: 600;
+  border-left: 1px solid var(--border);
+}
+
+/* Slider */
+.slider {
+  width: 100%; margin-top: 10px; height: 4px;
+  -webkit-appearance: none; appearance: none;
+  background: linear-gradient(to right, var(--accent) 0%, var(--border) 0%);
+  border-radius: 2px; outline: none;
+}
+.slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 18px; height: 18px; border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 2px 8px rgba(0,113,227,0.4);
+  cursor: pointer; border: 2px solid #fff;
+}
+.range-labels {
+  display: flex; justify-content: space-between;
+  font-size: 0.75rem; color: var(--text2); margin-top: 4px;
+}
+
+/* Tenure Toggle */
+.tenure-toggle {
+  display: inline-flex; background: var(--bg);
+  border-radius: 980px; padding: 3px;
+  border: 1px solid var(--border);
+  margin-bottom: 10px;
+}
+.tenure-btn {
+  padding: 5px 16px; border-radius: 980px;
+  font-size: 0.85rem; font-weight: 500;
+  color: var(--text2); transition: all var(--transition);
+}
+.tenure-btn.active { background: var(--accent); color: #fff; }
+
+/* Actions */
+.calc-actions { display: flex; flex-direction: column; gap: 10px; margin-top: 8px; }
+
+/* --- Results Panel --- */
+.calc-results { padding: 28px; display: flex; flex-direction: column; gap: 20px; }
+.result-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.result-card {
+  padding: 16px;
+  background: var(--bg);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  transition: all var(--transition);
+}
+.result-card.primary {
+  grid-column: 1 / -1;
+  background: linear-gradient(135deg, var(--accent) 0%, #005bb5 100%);
+  border-color: transparent;
+}
+.result-label {
+  display: block; font-size: 0.8rem; font-weight: 600;
+  color: var(--text2); text-transform: uppercase; letter-spacing: 0.5px;
+  margin-bottom: 6px;
+}
+.result-card.primary .result-label { color: rgba(255,255,255,0.75); }
+.result-value {
+  display: block; font-size: 1.4rem; font-weight: 800; letter-spacing: -0.5px;
+}
+.result-card.primary .result-value { color: #fff; font-size: 1.9rem; }
+.result-value.accent { color: var(--accent2); }
+
+/* Pie Chart */
+.chart-wrap { display: flex; align-items: center; gap: 20px; }
+.chart-wrap canvas { flex-shrink: 0; }
+.chart-legend { display: flex; flex-direction: column; gap: 10px; }
+.legend-item { display: flex; align-items: center; gap: 8px; font-size: 0.88rem; color: var(--text2); }
+.legend-item span { font-weight: 700; color: var(--text); }
+
+/* Result Actions */
+.result-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+
+/* --- Yearly Breakdown --- */
+.yearly-section { padding: 28px; margin-bottom: 24px; }
+.yearly-section h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 20px; }
+.bar-chart-wrap {
+  display: flex; align-items: flex-end; gap: 6px;
+  height: 140px; overflow-x: auto; padding-bottom: 8px;
+}
+.year-bar-group { display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 40px; }
+.year-bar {
+  width: 100%; border-radius: 4px 4px 0 0;
+  position: relative; cursor: pointer;
+  transition: opacity var(--transition);
+}
+.year-bar:hover { opacity: 0.85; }
+.year-bar-p { background: var(--accent); }
+.year-bar-i { background: var(--accent2); }
+.year-label { font-size: 0.7rem; color: var(--text2); }
+
+/* --- Amortization --- */
+.amortization { padding: 28px; }
+.amort-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+.amort-header h3 { font-size: 1.1rem; font-weight: 700; }
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+th {
+  padding: 10px 14px; text-align: left;
+  font-size: 0.78rem; font-weight: 600; color: var(--text2);
+  text-transform: uppercase; letter-spacing: 0.4px;
+  border-bottom: 1px solid var(--border);
+}
+td { padding: 10px 14px; border-bottom: 1px solid var(--border); color: var(--text2); }
+tr:last-child td { border-bottom: none; }
+tr:hover td { background: var(--bg); }
+.amort-hidden { display: none; }
+
+/* --- Responsive --- */
+@media (max-width: 768px) {
+  .calc-grid { grid-template-columns: 1fr; }
+  .result-cards { grid-template-columns: 1fr 1fr; }
+  .chart-wrap { flex-direction: column; }
+}
+@media (max-width: 480px) {
+  .result-cards { grid-template-columns: 1fr; }
+  .result-actions { justify-content: center; }
+}
